@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+
+  --color-paper: #f7f5f0;
+  --color-paper-deep: #efece3;
+  --color-ink: #121c2a;
+  --color-ink-soft: #3d4857;
+  --color-muted: #6d7580;
+  --color-line: #ded9cd;
+  --color-bronze: #96754a;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-6 lg:px-10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition
+      duration-300 hover:bg-ink-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink/20 px-6 py-3 text-sm font-medium text-ink
+      transition duration-300 hover:border-ink/60 hover:bg-paper-deep focus-visible:outline-2
+      focus-visible:outline-offset-4 focus-visible:outline-bronze;
+  }
+
+  .link-quiet {
+    @apply relative inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors duration-300
+      hover:text-bronze focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze;
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.24em] text-muted;
+  }
+
+  .rule {
+    @apply border-t border-line;
+  }
+
+  .chip {
+    @apply rounded-full border border-line bg-paper px-3 py-1 text-[12px] font-medium tracking-wide text-ink-soft;
+  }
+
+  .section-title {
+    @apply font-serif text-4xl leading-none tracking-tight sm:text-5xl;
+  }
+}
+
+.hero-glow {
+  background:
+    radial-gradient(60% 55% at 78% 8%, rgba(150, 117, 74, 0.16) 0%, rgba(150, 117, 74, 0) 70%),
+    radial-gradient(45% 45% at 8% 0%, rgba(18, 28, 42, 0.07) 0%, rgba(18, 28, 42, 0) 70%);
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
