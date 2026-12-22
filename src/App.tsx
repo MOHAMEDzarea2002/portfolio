@@ -21,6 +21,7 @@ const projects: Project[] = [
     summary:
       'A honey store with a customer storefront, an admin dashboard for products, categories and orders, and the REST API that serves both. Firebase authentication, dashboard statistics and a Telegram order service run behind it.',
     stack: ['React 19', 'Redux Toolkit', 'Node.js', 'Express 5', 'Firebase', 'Tailwind CSS'],
+    live: 'https://honey-azure.vercel.app/',
     code: 'https://github.com/MOHAMEDzarea2002/honey-fullstack',
   },
   {
@@ -172,7 +173,7 @@ export default function App() {
             <dl className="reveal mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
               {[
                 ['Projects built', '04'],
-                ['Live sites', '03'],
+                ['Live sites', '04'],
                 ['Graduated', '2024'],
                 ['Availability', 'Open to work'],
               ].map(([label, value]) => (
@@ -197,8 +198,8 @@ export default function App() {
                 <h2 className="section-title mt-4">Things I have built</h2>
               </div>
               <p className="max-w-xs text-sm leading-relaxed text-muted">
-                Four projects, from a full e-commerce platform to a client site. Three are live, and the code for
-                all of them is on GitHub.
+                Four projects, from a full e-commerce platform to a client site. All four are live, and the code
+                for each one is on GitHub.
               </p>
             </div>
 
